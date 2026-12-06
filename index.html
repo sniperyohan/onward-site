@@ -112,7 +112,7 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 /* Name */
 .name{background:var(--green);color:var(--beige);padding:clamp(88px,13vw,160px) 0;overflow:hidden}
 .name .eyebrow{color:#e0a380}
-.name .wordmark{font-weight:800;letter-spacing:.06em;font-size:min(clamp(64px,17vw,240px),calc((min(100vw,1240px) - 2*clamp(20px,5vw,72px))/4.62));line-height:.9;margin:40px 0 56px;display:flex;color:rgba(245,239,230,.1);user-select:none}
+.name .wordmark{font-weight:800;letter-spacing:.06em;font-size:min(clamp(64px,17vw,240px),calc((min(100vw,1240px) - 2*clamp(20px,5vw,72px))/4.68));line-height:.9;margin:40px 0 56px;display:flex;color:rgba(245,239,230,.1);user-select:none}
 .name .wordmark .on{color:var(--beige);transition:color .6s}
 .name .wordmark .ward{transition:color .6s}
 .name .wordmark.lit .ward{color:#e0a380}
@@ -836,17 +836,18 @@ if(wm) new IntersectionObserver(es=>es.forEach(e=>wm.classList.toggle('lit',e.is
 function fitWordmark(){
   if(!wm) return;
   wm.style.fontSize='';
-  const avail=wm.clientWidth;
+  const cs=getComputedStyle(wm);
+  const avail=wm.clientWidth-(parseFloat(cs.paddingRight)||0);
   const spans=wm.querySelectorAll('span');
   if(!avail||spans.length<2) return;
   const left=wm.getBoundingClientRect().left;
   let right=-1e9;
   spans.forEach(s=>{const r=s.getBoundingClientRect(); if(r.width>0) right=Math.max(right,r.right)});
-  const cur=parseFloat(getComputedStyle(wm).fontSize)||0;
+  const cur=parseFloat(cs.fontSize)||0;
   if(!cur||right<-1e8) return;
   const textW=right-left;
-  if(textW<=avail*0.99) return;
-  const fitPx=(avail*0.99)/(textW/cur);
+  if(textW<=avail) return;
+  const fitPx=(avail*0.995)/(textW/cur);
   wm.style.fontSize=Math.max(36,Math.floor(fitPx*10)/10)+'px';
 }
 fitWordmark();

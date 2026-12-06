@@ -150,8 +150,7 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .lines a:last-child{border-right:0;padding-left:20px}
 .lines a+a{padding-left:20px}
 .lines .k{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1;color:var(--terra)}
-.lines .t{font-size:14px;color:var(--mute)}
-.lines .c{margin-left:auto;font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--mute)}
+.lines .t{margin-left:auto;text-align:right;font-size:14px;color:var(--mute)}
 .lines a:hover{background:rgba(255,255,255,.6)}
 .lines a:hover .t{color:var(--ink)}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px) clamp(16px,2vw,26px)}
@@ -160,7 +159,6 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .line-head .line-k{font-weight:800;letter-spacing:.26em;font-size:12.5px;color:var(--green)}
 .line-head .line-t{font-size:15px;color:#55514a}
 .line-head .line-t em{font-style:normal;color:var(--mute);font-size:13.5px;margin-left:6px}
-.line-head .line-c{margin-left:auto;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--terra)}
 .prod{position:relative;background:var(--white);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
 .prod:hover{transform:translateY(-6px);box-shadow:0 30px 52px -34px rgba(36,58,45,.55)}
 .prod .thumb{position:relative;display:block;width:100%;aspect-ratio:1/1;background:var(--beige-d);overflow:hidden}
@@ -188,7 +186,6 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
   .shelf{grid-template-columns:1fr;gap:20px}
   .line-head{flex-wrap:wrap;gap:6px 14px;padding-top:18px}
   .line-head .line-t{width:100%;order:3}
-  .line-head .line-c{order:2}
 }
 
 /* Fulfillment */
@@ -343,16 +340,13 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
 .lines a>span{position:relative;z-index:1}
 @media (hover:hover){.lines a:hover::after{opacity:1}.lines a:hover .k{transform:translateX(3px)}}
 .lines .k{display:inline-block;transition:transform .45s var(--ease),color .3s}
-.lines.in .c{animation:countPop .7s var(--ease) .55s both}
-@keyframes countPop{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
 
 .line-head{position:relative;border-top:0}
 .line-head::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--ink),rgba(43,43,43,.18) 45%,var(--line) 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--ease) .05s}
 .line-head.in::before{transform:scaleX(1)}
 .shelf>.line-head:first-child::before{display:none}
 .line-head .line-k{display:inline-block;transition:transform .5s var(--ease),letter-spacing .5s var(--ease)}
-.line-head .line-c{transition:transform .6s var(--ease),opacity .6s var(--ease)}
-@media (hover:hover){.line-head:hover .line-k{transform:translateY(-1px);letter-spacing:.3em}.line-head:hover .line-c{transform:translateX(-3px)}}
+@media (hover:hover){.line-head:hover .line-k{transform:translateY(-1px);letter-spacing:.3em}}
 
 /* — product cards: 3D 틸트 · 빛반사 · 쉬머 — */
 .shelf{align-items:stretch}
@@ -437,7 +431,6 @@ footer .links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;h
   .prod .thumb::before,.prod .thumb::after,.btn::after{display:none!important}
   .fulfill::before{animation:none!important}
   .lines::before,.lines::after,.line-head::before,.crit li::after,.flow li::after{transform:none!important}
-  .lines.in .c{animation:none!important}
 }
 </style>
 </head>
@@ -536,13 +529,13 @@ footer .links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;h
       <div class="head reveal">
         <span class="eyebrow">Curated Lines</span>
         <h2 class="title">온워드의 셀렉션</h2>
-        <p class="lead">걷고, 지키고, 쉬는 하루. 그 세 갈래에 맞춘 셀렉션 <b id="prodCount">9</b>가지를 한자리에 모았습니다.</p>
+        <p class="lead">걷고, 지키고, 쉬는 하루. 온워드가 고른 셀렉션을 한자리에 모았습니다.</p>
       </div>
 
       <nav class="lines reveal" aria-label="셀렉션 라인 바로가기">
-        <a href="#line-walk"><span class="k">Walk</span><span class="t">관절 · 근육 · 활력</span><span class="c" data-count="walk">03</span></a>
-        <a href="#line-ward"><span class="k">Ward</span><span class="t">구강 케어 · 장 건강</span><span class="c" data-count="ward">03</span></a>
-        <a href="#line-rest"><span class="k">Rest</span><span class="t">회복 · 균형 영양</span><span class="c" data-count="rest">03</span></a>
+        <a href="#line-walk"><span class="k">Walk</span><span class="t">관절 · 근육 · 활력</span></a>
+        <a href="#line-ward"><span class="k">Ward</span><span class="t">구강 케어 · 장 건강</span></a>
+        <a href="#line-rest"><span class="k">Rest</span><span class="t">회복 · 균형 영양</span></a>
       </nav>
 
       <div class="shelf" id="shelf"></div>
@@ -745,11 +738,8 @@ Object.entries(PRODUCTS).forEach(([cat,list])=>{
   head.className='line-head reveal';
   head.id='line-'+cat;
   head.innerHTML=`<span class="line-k">${cat.toUpperCase()}</span>`
-    +`<span class="line-t">${esc(meta.label)}<em>${esc(meta.sub)}</em></span>`
-    +`<span class="line-c">${String(list.length).padStart(2,'0')}</span>`;
+    +`<span class="line-t">${esc(meta.label)}<em>${esc(meta.sub)}</em></span>`;
   shelfEl.appendChild(head);
-  const countEl=document.querySelector(`.lines .c[data-count="${cat}"]`);
-  if(countEl) countEl.textContent=String(list.length).padStart(2,'0');
   list.forEach((it,i)=>{
     prodNo++;
     const buyUrl=(it.url && it.url!=='#')?it.url:SITE.storeUrl;
@@ -775,8 +765,6 @@ Object.entries(PRODUCTS).forEach(([cat,list])=>{
     shelfEl.appendChild(cell);
   });
 });
-const prodCountEl=document.getElementById('prodCount');
-if(prodCountEl) prodCountEl.textContent=prodNo;
 
 /* stagger for lists */
 document.querySelectorAll('[data-stagger]').forEach(wrap=>{

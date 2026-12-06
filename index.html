@@ -370,8 +370,8 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
 
       <nav class="lines reveal" aria-label="셀렉션 라인 바로가기">
         <a href="#line-walk"><span class="k">Walk</span><span class="t">관절 · 근육 · 활력</span><span class="c" data-count="walk">03</span></a>
-        <a href="#line-ward"><span class="k">Ward</span><span class="t">면역 · 구강 케어</span><span class="c" data-count="ward">03</span></a>
-        <a href="#line-rest"><span class="k">Rest</span><span class="t">회복 · 목욕 · 간식</span><span class="c" data-count="rest">03</span></a>
+        <a href="#line-ward"><span class="k">Ward</span><span class="t">구강 케어 · 장 건강</span><span class="c" data-count="ward">03</span></a>
+        <a href="#line-rest"><span class="k">Rest</span><span class="t">회복 · 균형 영양</span><span class="c" data-count="rest">03</span></a>
       </nav>
 
       <div class="shelf" id="shelf"></div>
@@ -486,75 +486,74 @@ const SITE = {
   mailOrderNo: "제2026-서울영등포-0586호"
 };
 const CATS = {
-  walk: { label:"함께 걷는 힘을 위한 셀렉션", sub:"관절 영양제 · 펫밀크" },
-  ward: { label:"매일을 지키는 케어 셀렉션", sub:"면역 · 구강 · 씹는 간식" },
-  rest: { label:"돌아온 뒤의 시간을 위한 셀렉션", sub:"회복식 · 목욕 · 데일리 간식" }
+  walk: { label:"함께 걷는 힘을 위한 셀렉션", sub:"관절 영양제 · 고단백 간식" },
+  ward: { label:"매일을 지키는 케어 셀렉션", sub:"구강 케어 · 장 건강" },
+  rest: { label:"돌아온 뒤의 시간을 위한 셀렉션", sub:"회복식 · 균형 영양식" }
 };
 /* 상품 정보 (가격 표시 없음)
    name: 상품명 / desc: 상품 설명
-   url : 스마트스토어(온워드랩) 개별 상품 링크
-         스토어에 없는 상품은 비워두면 구매 버튼이 스토어 홈으로 연결됩니다
-   img : 이미지 파일 경로 (예: "assets/products/walk-1.jpg")
-         비워두면 드래그 앤 드롭 칸이 표시됩니다 */
+   url : 스마트스토어(온워드랩) 개별 상품 링크 (/products/…)
+         셀렉션의 모든 상품은 실제 판매 중인 개별 상품 페이지로만 연결합니다
+   img : 실제 상품 이미지 경로 (assets/products/…) */
 const PRODUCTS = {
   walk: [
     {
-      name:"닥터뉴토 아이큐어 관절 영양제 콘드로이친 30정",
-      desc:"수의사 자문으로 개발된 반려견 관절 전용 영양제입니다. 콘드로이친과 글루코사민을 담아, 오래 함께 걸을 수 있도록 관절과 연골 건강을 챙깁니다.",
+      name:"닥터뉴토 아이큐어 관절 영양제 30정",
+      desc:"수의영양학을 기반으로 설계한 반려견 관절 영양제입니다. 글루코사민을 담아 연골과 관절 건강을 챙기고, 하루 한 번 한 정으로 꾸준히 급여할 수 있습니다.",
       url:"https://smartstore.naver.com/onwardselect/products/13919903749",
-      img:"assets/products/walk-1.jpg"
+      img:"assets/products/walk-1-iqcure-joint.jpg"
     },
     {
-      name:"닥터뉴토 탄단지 프로틴 케어 펫밀크 오리지널 180ml",
-      desc:"1A등급 원유에 동·식물성 단백질과 BCAA를 더한 펫밀크입니다. 활동량 많은 반려견의 근육 건강을 돕고, 강아지와 고양이 모두 먹을 수 있습니다.",
-      url:"",   // 스토어 미등록 → 스토어 홈 연결
-      img:"assets/products/walk-2.jpg"
+      name:"닥터뉴토 조인트케어 글루코사민 30포",
+      desc:"글루코사민과 MSM을 담은 스틱형 관절 케어 영양제입니다. 하루 한 포씩 간편하게 급여할 수 있어, 산책을 오래 함께하고 싶은 아이에게 매일 챙기기 좋습니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919903746",
+      img:"assets/products/walk-2-joint-glucosamine.jpg"
     },
     {
-      name:"바이오펫랩 조인트프로 2.0 관절 영양제 180g",
-      desc:"슬개골과 관절 건강을 위한 반려견 관절 영양제입니다. 콘드로이친과 초록입홍합 등을 담아, 무릎과 근육까지 함께 챙길 수 있습니다.",
-      url:"",   // 스토어 미등록 → 스토어 홈 연결
-      img:"assets/products/walk-3.jpg"
+      name:"닥터뉴토 프로틴케어 하루통살 닭안심 25g×10",
+      desc:"국내산 1등급 닭안심을 한 조각씩 담은 고단백 통살 간식입니다. 단백질을 챙기면서 부담 없이 줄 수 있어, 산책 뒤 보상이나 매일의 간식으로 좋습니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919893907",
+      img:"assets/products/walk-3-harutongsal.jpg"
     }
   ],
   ward: [
     {
-      name:"뽀시래기 고양이 엘라이신 플러스 70g",
-      desc:"면역과 항산화를 위한 고양이 전용 분말 영양제입니다. 평소 먹는 사료나 습식 위에 가볍게 뿌려 주기만 하면 되어 매일 꾸준히 챙기기 좋습니다.",
-      url:"https://smartstore.naver.com/onwardselect/products/13919894075",
-      img:"assets/products/ward-1.jpg"
+      name:"닥터뉴토 프레시케어 구강관리 미니 트릿 닭가슴살 45g",
+      desc:"구강 관리를 위해 만든 동결건조 미니 트릿입니다. 유산균을 더하고 닭가슴살로 맛을 살려, 간식처럼 즐기면서 입속 건강을 챙길 수 있습니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919893921",
+      img:"assets/products/ward-1-oral-treat-chicken.jpg"
     },
     {
-      name:"닥터뉴토 프레시케어 원조 구강 트릿 2종 세트 (북어/치킨)",
-      desc:"구강 유산균을 담은 반려견 구강 케어 트릿입니다. 북어와 치킨 두 가지 맛을 미니 사이즈로 만들어, 작은 아이도 간식처럼 즐기며 입속 건강을 챙길 수 있습니다.",
-      url:"",   // 스토어 미등록(개별 맛 단위로만 판매) → 스토어 홈 연결
-      img:"assets/products/ward-2.jpg"
+      name:"닥터뉴토 올라이즈 원데이 우유 덴탈껌 30개입",
+      desc:"산양유와 구강 유산균을 담은 우유 덴탈껌입니다. 하루 한 개씩 씹으며 치아와 잇몸을 관리할 수 있고, 14g씩 개별 포장되어 있어 간편합니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919893914",
+      img:"assets/products/ward-2-dental-gum.jpg"
     },
     {
-      name:"굿보이 소간 트위스틱 S 1P",
-      desc:"소간을 저온건조해 꼬아 만든 반려견 스틱 간식입니다. 단단하게 오래 씹을 수 있어 씹는 욕구를 채워 주고, 혼자 있는 시간도 지루하지 않게 곁을 지킵니다.",
-      url:"",   // 스토어 미등록 → 스토어 홈 연결
-      img:"assets/products/ward-3.jpg"
+      name:"닥터뉴토 프로바이오틱 포스트바이오틱스 30포",
+      desc:"열처리 유산균(포스트바이오틱스)을 담은 강아지 전용 장 건강 영양제입니다. 하루 한 포씩 꾸준히 급여해 장 건강과 면역을 함께 챙깁니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919903748",
+      img:"assets/products/ward-3-probiotics.jpg"
     }
   ],
   rest: [
     {
-      name:"닥터뉴토 뉴트리케어 유동식 스틱 리커버리 450g (30개입)",
-      desc:"기력이 떨어진 반려견을 위한 유동식 주식입니다. 스틱 하나로 간편하게 급여할 수 있어, 회복이 필요한 시기에 부담 없이 챙길 수 있습니다.",
+      name:"닥터뉴토 뉴트리케어 리커버리 유동식 15g×30",
+      desc:"기력이 떨어진 아이를 위한 유동식 회복 영양식입니다. AAFCO 기준으로 설계한 균형 영양식으로, 15g 스틱 하나로 간편하게 급여할 수 있습니다.",
       url:"https://smartstore.naver.com/onwardselect/products/13919893915",
-      img:"assets/products/rest-1.jpg"
+      img:"assets/products/rest-1-recovery.jpg"
     },
     {
-      name:"닥터뉴토 올라이즈 하루통살 촉촉 닭안심",
-      desc:"1등급 원료 닭안심으로 만든 저칼로리 통살 간식입니다. 산책 후 보상이나 하루 간식으로 부담 없이 주기 좋고, 강아지와 고양이 모두 먹을 수 있습니다.",
-      url:"https://smartstore.naver.com/onwardselect/products/13919893907",
-      img:"assets/products/rest-2.jpg"
+      name:"닥터뉴토 뉴트리케어 한끼밸런스 연어 80g×10",
+      desc:"연어를 주원료로 한 균형 영양식입니다. MCT 오일과 오메가3를 담아, 식사량이 줄었거나 영양 보충이 필요한 날 한 끼로 챙기기 좋습니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919911180",
+      img:"assets/products/rest-2-one-meal-salmon.jpg"
     },
     {
-      name:"네이처포우 수제비누 5종",
-      desc:"자연유래 원료로 만든 강아지 천연비누 선물 세트입니다. 클린바, 실키바, 수딩바, 리커버리바 등 피부 상태에 맞춰 골라 쓸 수 있어, 산책 후 목욕 시간을 순하게 마무리합니다.",
-      url:"",   // 스토어 미등록 → 스토어 홈 연결
-      img:"assets/products/rest-3.png"
+      name:"닥터뉴토 뉴트리케어 한끼밸런스 치킨 80g×10",
+      desc:"닭고기를 주원료로 한 균형 영양식입니다. MCT 오일과 오메가3를 담아, 기력 보충이 필요한 날 부담 없이 한 끼로 급여할 수 있습니다.",
+      url:"https://smartstore.naver.com/onwardselect/products/13919894069",
+      img:"assets/products/rest-3-one-meal-chicken.jpg"
     }
   ]
 };

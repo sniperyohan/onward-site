@@ -8,10 +8,12 @@
 <title>온워드컴퍼니 ONWARD | 보호자를 위한 반려견 용품 셀렉션</title>
 <meta name="description" content="온워드컴퍼니(ONWARD) - 믿을 수 있는 반려견 용품만 고르는 큐레이션 브랜드 온워드. 산책, 안전, 휴식을 위한 셀렉션을 만나보세요.">
 <meta name="keywords" content="온워드컴퍼니, 온워드 컴퍼니, 온워드, ONWARD, 반려견 용품, 강아지 산책용품, 강아지 하네스, 반려견 큐레이션, 온워드">
+<meta name="theme-color" content="#2F4A3A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="온워드컴퍼니 ONWARD — Onward, Together.">
 <meta property="og:description" content="믿을 수 있는 반려견 용품만 고르는 큐레이션 브랜드 온워드.">
-<meta property="og:image" content="https://dog.chatbotai.co.kr/assets/walk-sunset.jpg">
+<meta property="og:image" content="https://onward.chatbotai.co.kr/assets/walk-sunset.jpg">
+<meta property="og:image:alt" content="해 질 녘 산책길을 함께 걷는 보호자와 반려견">
 <meta property="og:url" content="https://onward.chatbotai.co.kr/">
 <link rel="canonical" href="https://onward.chatbotai.co.kr/">
 <meta property="og:locale" content="ko_KR">
@@ -28,6 +30,7 @@
   --sans:"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --pad:clamp(20px,5vw,72px);
   --max:1240px;
+  --ease:cubic-bezier(.22,.7,.24,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px}
@@ -35,27 +38,34 @@ body{font-family:var(--sans);color:var(--ink);background:var(--white);line-heigh
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--terra);color:#fff}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .eyebrow{font-family:var(--serif);font-style:italic;font-size:20px;letter-spacing:.01em;color:var(--terra);display:block;margin-bottom:14px}
 h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.3;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:-.01em;border:0;cursor:pointer;transition:background .25s,transform .25s,color .25s}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;letter-spacing:-.01em;border:0;cursor:pointer;transition:background .25s,transform .25s,color .25s,box-shadow .25s}
 .btn-terra{background:var(--terra);color:#fff}
-.btn-terra:hover{background:var(--terra-d)}
+.btn-terra:hover{background:var(--terra-d);transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(179,99,60,.9)}
 .btn .arr{transition:transform .25s}
 .btn:hover .arr{transform:translateX(4px)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
 .reveal.in{opacity:1;transform:none}
+.reveal.settled{transition-delay:0s}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--terra);transform:scaleX(0);transform-origin:0 50%;transition:transform .15s linear}
 
 /* Header */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:50;height:68px;display:flex;align-items:center;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
 .hdr.solid{background:rgba(245,239,230,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .hdr .wrap{width:100%;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:800;letter-spacing:.24em;font-size:19px;display:flex;align-items:center;gap:10px}
-.logo i{width:9px;height:9px;border-radius:50%;background:var(--terra);display:inline-block}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--terra);display:inline-block;transition:transform .5s var(--ease)}
+.logo:hover i{transform:scale(1.35)}
 .nav{display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500}
 .nav a{opacity:.85;transition:opacity .2s}
 .nav a:hover{opacity:1}
-.nav .store{opacity:1;border:1px solid currentColor;padding:7px 16px;border-radius:999px}
+.nav .store{opacity:1;border:1px solid currentColor;padding:7px 16px;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.nav .store:hover{background:var(--terra);border-color:var(--terra);color:#fff}
 .menu-btn{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer;position:relative}
 .menu-btn span{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
 .menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:26px}
@@ -78,7 +88,11 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(56px,10vh,110px)}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,11vw,148px);line-height:.95;letter-spacing:-.02em}
 .hero h1 em{font-style:italic}
-.hero p{margin:22px 0 34px;font-size:clamp(16px,1.8vw,20px);font-weight:400;opacity:.92;max-width:30em}
+.hero h1 span{display:inline-block;animation:riseIn 1.1s var(--ease) both}
+.hero h1 span:nth-child(2){animation-delay:.12s}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero p{margin:22px 0 34px;font-size:clamp(16px,1.8vw,20px);font-weight:400;opacity:.92;max-width:30em;animation:riseIn 1.1s var(--ease) .24s both}
+.hero .cta{animation:riseIn 1.1s var(--ease) .36s both}
 .hero .scroll{position:absolute;right:var(--pad);bottom:clamp(56px,10vh,110px);z-index:2;font-size:12px;letter-spacing:.22em;writing-mode:vertical-rl;opacity:.75;display:flex;align-items:center;gap:12px}
 .hero .scroll::after{content:"";width:1px;height:56px;background:linear-gradient(#fff,transparent)}
 @media (max-width:640px){.hero .scroll{display:none}}
@@ -87,7 +101,8 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .story{background:var(--beige);padding:clamp(88px,13vw,160px) 0}
 .story .grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(40px,7vw,110px);align-items:center}
 .story figure{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px}
-.story figure img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:saturate(.85)}
+.story figure img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:saturate(.85);transition:transform 1.4s var(--ease)}
+.story figure:hover img{transform:scale(1.045)}
 .story figcaption{position:absolute;left:18px;bottom:16px;font-family:var(--serif);font-style:italic;color:#fff;font-size:18px;opacity:.9}
 .story .body{margin-top:36px;font-size:clamp(16px,1.5vw,18px);color:#4a463f}
 .story .body p+p{margin-top:22px}
@@ -118,39 +133,62 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .crit li{list-style:none;padding:28px 28px 36px 0;border-right:1px solid var(--line)}
 .crit li+li{padding-left:28px}
 .crit li:last-child{border-right:0}
-.crit .no{font-family:var(--serif);font-size:44px;line-height:1;color:var(--terra);display:block;margin-bottom:40px}
+.crit .no{font-family:var(--serif);font-size:44px;line-height:1;color:var(--terra);display:block;margin-bottom:40px;transition:color .35s,transform .45s var(--ease)}
 .crit h3{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;color:var(--green)}
 .crit p{font-size:15.5px;color:#55514a}
+.crit li:hover .no{color:var(--green);transform:translateY(-3px)}
 @media (max-width:960px){.crit{grid-template-columns:1fr 1fr}.crit li:nth-child(2){border-right:0}.crit li:nth-child(3){padding-left:0}.crit li:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:560px){.crit{grid-template-columns:1fr}.crit li,.crit li+li{padding:26px 0 30px;border-right:0}.crit li+li{border-top:1px solid var(--line)}.crit .no{margin-bottom:18px;font-size:38px}}
 
 /* Selection */
 .selection{background:var(--beige);padding:clamp(88px,13vw,160px) 0}
-.selection .head{text-align:center;margin-bottom:44px}
-.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:transparent;height:48px;padding:0 24px;border-radius:999px;font-weight:700;letter-spacing:.16em;font-size:14px;cursor:pointer;transition:.25s;color:var(--mute)}
-.tab:hover{color:var(--ink);border-color:var(--ink)}
-.tab[aria-selected="true"]{background:var(--green);color:var(--beige);border-color:var(--green)}
-.cat-desc{text-align:center;color:var(--mute);margin-bottom:44px;min-height:1.7em}
-.cat-desc b{color:var(--green);font-weight:600}
-.panel{display:none;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
-.panel.active{display:grid;animation:fadeUp .6s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.prod{background:var(--white);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.prod .thumb{position:relative;width:100%;aspect-ratio:1/1;background:var(--beige-d);overflow:hidden}
-.prod .thumb image-slot,.prod .thumb img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover}
-.prod .info{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
-.prod .tag{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--terra);margin-bottom:8px}
-.prod h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.prod .desc{font-size:14.5px;color:#55514a;padding-top:12px;border-top:1px solid var(--line);flex:1;line-height:1.65}
-.prod .buy{margin-top:20px;height:46px;border-radius:999px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;transition:.25s}
-.prod .buy:hover{background:var(--terra);border-color:var(--terra);color:#fff}
-.selection .more{text-align:center;margin-top:56px}
-@media (max-width:900px){.panel.active{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){
-  .panel.active{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 8px;scrollbar-width:none}
-  .panel.active::-webkit-scrollbar{display:none}
-  .prod{scroll-snap-align:start}
+.selection .head{text-align:center;margin-bottom:clamp(36px,4.5vw,56px)}
+.selection .lead{margin-top:18px;color:var(--mute);font-size:clamp(15px,1.5vw,17px)}
+.selection .lead b{color:var(--green);font-weight:600}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:clamp(36px,4.5vw,56px)}
+.lines a{display:flex;align-items:baseline;gap:12px;padding:20px 20px 22px 0;border-right:1px solid var(--line);transition:background .35s}
+.lines a:last-child{border-right:0;padding-left:20px}
+.lines a+a{padding-left:20px}
+.lines .k{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.4vw,28px);line-height:1;color:var(--terra)}
+.lines .t{font-size:14px;color:var(--mute)}
+.lines .c{margin-left:auto;font-size:11.5px;letter-spacing:.16em;font-weight:700;color:var(--mute)}
+.lines a:hover{background:rgba(255,255,255,.6)}
+.lines a:hover .t{color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px) clamp(16px,2vw,26px)}
+.line-head{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;padding-top:24px;margin-top:10px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.shelf>.line-head:first-child{border-top:0;padding-top:0;margin-top:0}
+.line-head .line-k{font-weight:800;letter-spacing:.26em;font-size:12.5px;color:var(--green)}
+.line-head .line-t{font-size:15px;color:#55514a}
+.line-head .line-t em{font-style:normal;color:var(--mute);font-size:13.5px;margin-left:6px}
+.line-head .line-c{margin-left:auto;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--terra)}
+.prod{position:relative;background:var(--white);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:opacity .6s var(--ease),transform .6s var(--ease),box-shadow .6s var(--ease)}
+.prod:hover{transform:translateY(-6px);box-shadow:0 30px 52px -34px rgba(36,58,45,.55)}
+.prod .thumb{position:relative;display:block;width:100%;aspect-ratio:1/1;background:var(--beige-d);overflow:hidden}
+.prod .thumb image-slot,.prod .thumb img{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;object-fit:cover;transition:transform 1s var(--ease)}
+.prod:hover .thumb img{transform:scale(1.055)}
+.prod .tag{position:absolute;top:14px;left:14px;z-index:2;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--green);background:rgba(245,239,230,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:6px 11px;border-radius:999px}
+.prod .no{position:absolute;top:12px;right:15px;z-index:2;font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(43,43,43,.4)}
+.prod .info{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-size:17.5px;font-weight:700;letter-spacing:-.02em;line-height:1.42;margin-bottom:10px}
+.prod h3 a{transition:color .3s}
+.prod:hover h3 a{color:var(--green)}
+.prod .desc{font-size:14px;color:#55514a;line-height:1.7;flex:1}
+.prod .buy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14.5px;transition:color .3s}
+.prod .buy .arr{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.prod:hover .buy{color:var(--terra)}
+.prod:hover .buy .arr{background:var(--terra);border-color:var(--terra);color:#fff;transform:translate(2px,-2px)}
+.shelf-note{text-align:center;color:var(--mute);margin-top:32px;font-size:15px}
+.shelf-note a{text-decoration:underline;text-underline-offset:3px;color:var(--green);font-weight:600}
+.selection .more{text-align:center;margin-top:clamp(44px,5vw,64px)}
+@media (max-width:1024px){.lines .t{font-size:12.5px}}
+@media (max-width:900px){.shelf{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .lines{grid-template-columns:1fr;border-bottom:0}
+  .lines a,.lines a+a,.lines a:last-child{border-right:0;border-bottom:1px solid var(--line);padding:15px 0}
+  .shelf{grid-template-columns:1fr;gap:20px}
+  .line-head{flex-wrap:wrap;gap:6px 14px;padding-top:18px}
+  .line-head .line-t{width:100%;order:3}
+  .line-head .line-c{order:2}
 }
 
 /* Fulfillment */
@@ -159,10 +197,12 @@ h2.title{font-size:clamp(28px,4.2vw,46px);font-weight:600;letter-spacing:-.03em;
 .fulfill .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,100px);align-items:start}
 .fulfill .intro p{margin-top:24px;opacity:.78;font-size:17px;max-width:26em}
 .fulfill .badge{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:10px 18px 10px 14px;border:1px solid rgba(245,239,230,.25);border-radius:999px;font-size:14px;font-weight:600}
-.fulfill .badge i{width:8px;height:8px;border-radius:50%;background:#7fc79a;box-shadow:0 0 0 4px rgba(127,199,154,.2)}
+.fulfill .badge i{width:8px;height:8px;border-radius:50%;background:#7fc79a;box-shadow:0 0 0 4px rgba(127,199,154,.2);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(127,199,154,.2)}50%{box-shadow:0 0 0 8px rgba(127,199,154,.06)}}
 .flow{list-style:none;position:relative}
-.flow li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(245,239,230,.14)}
+.flow li{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(245,239,230,.14);transition:transform .5s var(--ease),border-color .5s}
 .flow li:first-child{border-top:1px solid rgba(245,239,230,.14)}
+.flow li:hover{transform:translateX(6px);border-color:rgba(245,239,230,.3)}
 .flow .k{font-family:var(--serif);font-style:italic;font-size:26px;color:#e0a380;line-height:1.2}
 .flow h3{font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
 .flow p{opacity:.72;font-size:15.5px}
@@ -205,6 +245,7 @@ footer .top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;p
 footer .logo{color:var(--beige)}
 footer .slogan{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--beige);margin-top:10px}
 footer .links{display:flex;gap:24px;align-items:flex-start;font-weight:600;color:var(--beige)}
+footer .links a{transition:color .25s}
 footer .links a:hover{color:#e0a380}
 footer dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 40px;padding:32px 0;line-height:1.8}
 footer dl div{display:flex;gap:12px}
@@ -222,9 +263,17 @@ dialog h4{font-size:15px;margin:20px 0 6px;color:var(--green)}
 dialog p,dialog li{font-size:14.5px;color:#4a463f}
 dialog ul{padding-left:18px}
 dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;border:0;background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -233,7 +282,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
       <a href="#story">Story</a>
       <a href="#selection">Selection</a>
       <a href="#partnership">Partnership</a>
-      <a href="#" class="store js-store" target="_blank" rel="noopener">Store ↗</a>
+      <a href="https://smartstore.naver.com/onwardselect" class="store js-store" target="_blank" rel="noopener noreferrer">Store ↗</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
   </div>
@@ -244,9 +293,9 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
   <section class="hero" data-screen-label="01 Hero">
     <img src="assets/walk-sunset.jpg" alt="해 질 녘 산책길을 함께 걷는 보호자와 반려견의 뒷모습">
     <div class="wrap">
-      <h1>Onward,<br><em>Together.</em></h1>
+      <h1><span>Onward,</span><br><span><em>Together.</em></span></h1>
       <p>지키며 나아가는 모든 걸음, 온워드가 함께합니다.</p>
-      <div><a href="#" class="btn btn-terra js-store" target="_blank" rel="noopener">스마트스토어 바로가기 <span class="arr">→</span></a></div>
+      <div class="cta"><a href="https://smartstore.naver.com/onwardselect" class="btn btn-terra js-store" target="_blank" rel="noopener noreferrer">스마트스토어 바로가기 <span class="arr">→</span></a></div>
     </div>
     <div class="scroll">SCROLL</div>
   </section>
@@ -301,7 +350,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
         </div>
         <p>네 가지 기준을 모두 통과한 제품만 셀렉션에 오릅니다.</p>
       </div>
-      <ol class="crit reveal">
+      <ol class="crit" data-stagger>
         <li><span class="no">01</span><h3>직접 써봅니다</h3><p>우리 집 강아지에게 쓰지 않을 물건은 팔지 않습니다.</p></li>
         <li><span class="no">02</span><h3>정품만 취급합니다</h3><p>정식 유통 경로를 거친 제품만 소개합니다.</p></li>
         <li><span class="no">03</span><h3>소재와 안전을 확인합니다</h3><p>무엇으로 만들었는지, 어디서 왔는지 숨기지 않습니다.</p></li>
@@ -316,15 +365,19 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
       <div class="head reveal">
         <span class="eyebrow">Curated Lines</span>
         <h2 class="title">온워드의 셀렉션</h2>
+        <p class="lead">산책하고, 지키고, 쉬는 시간. 세 갈래의 셀렉션 <b id="prodCount">9</b>가지를 한자리에 모았습니다.</p>
       </div>
-      <div class="tabs reveal" role="tablist">
-        <button class="tab" role="tab" aria-selected="true" data-cat="walk">WALK</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="ward">WARD</button>
-        <button class="tab" role="tab" aria-selected="false" data-cat="rest">REST</button>
-      </div>
-      <p class="cat-desc" id="catDesc"></p>
-      <div id="panels"></div>
-      <div class="more"><a href="#" class="btn btn-terra js-store" target="_blank" rel="noopener">스마트스토어에서 전체 보기 <span class="arr">→</span></a></div>
+
+      <nav class="lines reveal" aria-label="셀렉션 라인 바로가기">
+        <a href="#line-walk"><span class="k">Walk</span><span class="t">함께 걷는 시간</span><span class="c" data-count="walk">03</span></a>
+        <a href="#line-ward"><span class="k">Ward</span><span class="t">곁을 지키는 안전</span><span class="c" data-count="ward">03</span></a>
+        <a href="#line-rest"><span class="k">Rest</span><span class="t">걷고 돌아와 쉬는 시간</span><span class="c" data-count="rest">03</span></a>
+      </nav>
+
+      <div class="shelf" id="shelf"></div>
+      <noscript><p class="shelf-note">상품 목록은 <a href="https://smartstore.naver.com/onwardselect" target="_blank" rel="noopener noreferrer">스마트스토어</a>에서 확인하실 수 있습니다.</p></noscript>
+
+      <div class="more reveal"><a href="https://smartstore.naver.com/onwardselect" class="btn btn-terra js-store" target="_blank" rel="noopener noreferrer">스마트스토어에서 전체 보기 <span class="arr">→</span></a></div>
     </div>
   </section>
 
@@ -337,7 +390,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
         <p>온워드는 전문 3PL 물류센터와 계약을 맺고 입고부터 출고까지 체계적으로 관리합니다. 파트너사와 고객 모두 안심하고 받아볼 수 있도록.</p>
         <div class="badge"><i></i>전문 3PL 물류센터 운영 중</div>
       </div>
-      <ol class="flow reveal">
+      <ol class="flow" data-stagger>
         <li><span class="k">In</span><div><h3>입고 · 검수</h3><p>정식 유통 경로로 들어온 제품을 확인하고 입고합니다.</p></div></li>
         <li><span class="k">Keep</span><div><h3>보관 · 재고 관리</h3><p>전문 물류센터에서 제품을 보관하고 재고를 관리합니다.</p></div></li>
         <li><span class="k">Out</span><div><h3>포장 · 출고</h3><p>스마트스토어 주문과 폐쇄몰 주문 모두 물류센터에서 출고합니다.</p></div></li>
@@ -392,7 +445,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
       </div>
       <div class="links">
         <a href="#" class="js-privacy">개인정보처리방침</a>
-        <a href="#" class="js-store" target="_blank" rel="noopener">스마트스토어 바로가기 ↗</a>
+        <a href="https://smartstore.naver.com/onwardselect" class="js-store" target="_blank" rel="noopener noreferrer">스마트스토어 바로가기 ↗</a>
       </div>
     </div>
     <dl>
@@ -426,7 +479,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
 <script>
 /* ===== 사이트 설정 (여기만 바꾸면 전체 반영) ===== */
 const SITE = {
-  storeUrl: "#",                       // 스마트스토어 URL
+  storeUrl: "https://smartstore.naver.com/onwardselect",   // 스마트스토어 URL
   email: "angels1st@naver.com",               // 문의 접수 이메일
   formEndpoint: "https://formspree.io/f/mzednovk",                    // Formspree 주소 (예: "https://formspree.io/f/xxxxxxx") — 넣으면 문의가 이메일로 바로 들어옵니다
   phone: "02-2633-0361",
@@ -440,8 +493,8 @@ const CATS = {
 /* 상품 정보 (가격 표시 없음)
    name: 상품명 / desc: 상품 설명 / url: 스마트스토어 상품 링크
    img : 이미지 파일 경로 (예: "assets/products/walk-1.jpg")
-         비워두면 드래그 앤 드롭 칸이 표시됩니다 */
-const P = () => ({ name:"[상품명]", desc:"[상품 설명]", url:"#", img:"" });
+         비워두면 드래그 앤 드롭 칸이 표시됩니다
+   url 을 비우거나 "#"으로 두면 구매 버튼이 스마트스토어 전체로 연결됩니다 */
 const PRODUCTS = {
   walk: [
     {
@@ -511,39 +564,67 @@ document.querySelectorAll('.js-email').forEach(e=>e.textContent=SITE.email);
 document.querySelectorAll('.js-phone').forEach(e=>e.textContent=SITE.phone);
 document.querySelectorAll('.js-mailorder').forEach(e=>e.textContent=SITE.mailOrderNo);
 
-/* selection panels */
-const panelsEl=document.getElementById('panels');
+/* selection shelf — 모든 상품을 한자리에 */
+const shelfEl=document.getElementById('shelf');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let prodNo=0;
 Object.entries(PRODUCTS).forEach(([cat,list])=>{
-  const p=document.createElement('div');
-  p.className='panel'+(cat==='walk'?' active':'');
-  p.dataset.cat=cat; p.setAttribute('role','tabpanel');
-  p.innerHTML=list.map((it,i)=>`
-    <article class="prod">
-      <div class="thumb">${it.img
-        ? `<img src="${it.img}" alt="${it.name}" loading="lazy">`
-        : `<image-slot id="prod-${cat}-${i+1}" placeholder="상품 이미지 (1:1)" shape="rect"></image-slot>`}</div>
+  const meta=CATS[cat]||{label:cat,sub:''};
+  const head=document.createElement('div');
+  head.className='line-head reveal';
+  head.id='line-'+cat;
+  head.innerHTML=`<span class="line-k">${cat.toUpperCase()}</span>`
+    +`<span class="line-t">${esc(meta.label)}<em>${esc(meta.sub)}</em></span>`
+    +`<span class="line-c">${String(list.length).padStart(2,'0')}</span>`;
+  shelfEl.appendChild(head);
+  const countEl=document.querySelector(`.lines .c[data-count="${cat}"]`);
+  if(countEl) countEl.textContent=String(list.length).padStart(2,'0');
+  list.forEach((it,i)=>{
+    prodNo++;
+    const buyUrl=(it.url && it.url!=='#')?it.url:SITE.storeUrl;
+    const card=document.createElement('article');
+    card.className='prod reveal';
+    card.style.setProperty('--i',i);
+    card.innerHTML=`
+      <a class="thumb" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(it.name)} 구매 페이지 열기">
+        ${it.img
+          ? `<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" decoding="async">`
+          : `<image-slot id="prod-${cat}-${i+1}" placeholder="상품 이미지 (1:1)" shape="rect"></image-slot>`}
+        <span class="tag">${cat.toUpperCase()}</span>
+        <span class="no">${String(prodNo).padStart(2,'0')}</span>
+      </a>
       <div class="info">
-        <div class="tag">${cat.toUpperCase()}</div>
-        <h3>${it.name}</h3>
-        <p class="desc">${it.desc}</p>
-        <a class="buy" href="${it.url}" target="_blank" rel="noopener">구매하기 <span>↗</span></a>
-      </div>
-    </article>`).join('');
-  panelsEl.appendChild(p);
+        <h3><a href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">${esc(it.name)}</a></h3>
+        <p class="desc">${esc(it.desc)}</p>
+        <a class="buy" href="${esc(buyUrl)}" target="_blank" rel="noopener noreferrer">구매하기 <span class="arr">↗</span></a>
+      </div>`;
+    shelfEl.appendChild(card);
+  });
 });
-const catDesc=document.getElementById('catDesc');
-function setCat(cat){
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.cat===cat));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.dataset.cat===cat));
-  catDesc.innerHTML=`<b>${CATS[cat].label}</b> · ${CATS[cat].sub}`;
-}
-document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
-setCat('walk');
+const prodCountEl=document.getElementById('prodCount');
+if(prodCountEl) prodCountEl.textContent=prodNo;
 
-/* header */
+/* stagger for lists */
+document.querySelectorAll('[data-stagger]').forEach(wrap=>{
+  [...wrap.children].forEach((el,i)=>{
+    el.classList.add('reveal');
+    el.style.setProperty('--i',Math.min(i,3));
+  });
+});
+
+/* header + progress */
 const hdr=document.getElementById('hdr');
-const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>window.innerHeight*0.7);
+const bar=document.getElementById('progressBar');
+const onScroll=()=>{
+  const y=window.scrollY;
+  hdr.classList.toggle('solid',y>window.innerHeight*0.7);
+  if(bar){
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';
+  }
+};
 onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll,{passive:true});
 const menuBtn=document.getElementById('menuBtn');
 menuBtn.addEventListener('click',()=>{
   const o=hdr.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',o);
@@ -551,8 +632,9 @@ menuBtn.addEventListener('click',()=>{
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}));
 
 /* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('settled')),1800);
 const wm=document.getElementById('wordmark');
 new IntersectionObserver(es=>es.forEach(e=>wm.classList.toggle('lit',e.isIntersecting)),{threshold:.6}).observe(wm);
 

@@ -6,8 +6,8 @@
 <meta property="og:site_name" content="온워드컴퍼니">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온워드컴퍼니 ONWARD | 보호자를 위한 반려견 용품 셀렉션</title>
-<meta name="description" content="온워드컴퍼니(ONWARD) - 믿을 수 있는 반려견 용품만 고르는 큐레이션 브랜드 온워드. 산책, 안전, 휴식을 위한 셀렉션을 만나보세요.">
-<meta name="keywords" content="온워드컴퍼니, 온워드 컴퍼니, 온워드, ONWARD, 반려견 용품, 강아지 산책용품, 강아지 하네스, 반려견 큐레이션, 온워드">
+<meta name="description" content="온워드컴퍼니(ONWARD) - 믿을 수 있는 반려견 용품만 고르는 큐레이션 브랜드 온워드. 함께 걷는 힘, 매일의 케어, 돌아온 뒤의 휴식까지 세 갈래로 고른 셀렉션을 만나보세요.">
+<meta name="keywords" content="온워드컴퍼니, 온워드 컴퍼니, 온워드, ONWARD, 반려견 용품, 강아지 영양제, 강아지 관절 영양제, 강아지 간식, 반려견 큐레이션, 온워드">
 <meta name="theme-color" content="#2F4A3A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="온워드컴퍼니 ONWARD — Onward, Together.">
@@ -354,7 +354,7 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
         <li><span class="no">01</span><h3>직접 써봅니다</h3><p>우리 집 강아지에게 쓰지 않을 물건은 팔지 않습니다.</p></li>
         <li><span class="no">02</span><h3>정품만 취급합니다</h3><p>정식 유통 경로를 거친 제품만 소개합니다.</p></li>
         <li><span class="no">03</span><h3>소재와 안전을 확인합니다</h3><p>무엇으로 만들었는지, 어디서 왔는지 숨기지 않습니다.</p></li>
-        <li><span class="no">04</span><h3>오래 쓸 수 있는지 봅니다</h3><p>오래 함께할 수 있는 물건을 고릅니다.</p></li>
+        <li><span class="no">04</span><h3>매일 챙길 수 있는지 봅니다</h3><p>하루하루 꾸준히 챙길 수 있는 제품을 고릅니다.</p></li>
       </ol>
     </div>
   </section>
@@ -365,13 +365,13 @@ dialog .close{position:sticky;bottom:0;display:block;width:100%;height:56px;bord
       <div class="head reveal">
         <span class="eyebrow">Curated Lines</span>
         <h2 class="title">온워드의 셀렉션</h2>
-        <p class="lead">산책하고, 지키고, 쉬는 시간. 세 갈래의 셀렉션 <b id="prodCount">9</b>가지를 한자리에 모았습니다.</p>
+        <p class="lead">걷고, 지키고, 쉬는 하루. 그 세 갈래에 맞춘 셀렉션 <b id="prodCount">9</b>가지를 한자리에 모았습니다.</p>
       </div>
 
       <nav class="lines reveal" aria-label="셀렉션 라인 바로가기">
-        <a href="#line-walk"><span class="k">Walk</span><span class="t">함께 걷는 시간</span><span class="c" data-count="walk">03</span></a>
-        <a href="#line-ward"><span class="k">Ward</span><span class="t">곁을 지키는 안전</span><span class="c" data-count="ward">03</span></a>
-        <a href="#line-rest"><span class="k">Rest</span><span class="t">걷고 돌아와 쉬는 시간</span><span class="c" data-count="rest">03</span></a>
+        <a href="#line-walk"><span class="k">Walk</span><span class="t">관절 · 근육 · 활력</span><span class="c" data-count="walk">03</span></a>
+        <a href="#line-ward"><span class="k">Ward</span><span class="t">면역 · 구강 케어</span><span class="c" data-count="ward">03</span></a>
+        <a href="#line-rest"><span class="k">Rest</span><span class="t">회복 · 목욕 · 간식</span><span class="c" data-count="rest">03</span></a>
       </nav>
 
       <div class="shelf" id="shelf"></div>
@@ -486,33 +486,34 @@ const SITE = {
   mailOrderNo: "제2026-서울영등포-0586호"
 };
 const CATS = {
-  walk: { label:"함께 걷는 시간을 위한 셀렉션", sub:"리드줄 · 하네스 · 산책 가방" },
-  ward: { label:"곁을 지키는 안전 셀렉션", sub:"야간 반사 용품 · 인식표" },
-  rest: { label:"걷고 돌아와 쉬는 시간을 위한 셀렉션", sub:"방석 · 하우스" }
+  walk: { label:"함께 걷는 힘을 위한 셀렉션", sub:"관절 영양제 · 펫밀크" },
+  ward: { label:"매일을 지키는 케어 셀렉션", sub:"면역 · 구강 · 씹는 간식" },
+  rest: { label:"돌아온 뒤의 시간을 위한 셀렉션", sub:"회복식 · 목욕 · 데일리 간식" }
 };
 /* 상품 정보 (가격 표시 없음)
-   name: 상품명 / desc: 상품 설명 / url: 스마트스토어 상품 링크
+   name: 상품명 / desc: 상품 설명
+   url : 스마트스토어(온워드랩) 개별 상품 링크
+         스토어에 없는 상품은 비워두면 구매 버튼이 스토어 홈으로 연결됩니다
    img : 이미지 파일 경로 (예: "assets/products/walk-1.jpg")
-         비워두면 드래그 앤 드롭 칸이 표시됩니다
-   url 을 비우거나 "#"으로 두면 구매 버튼이 스마트스토어 전체로 연결됩니다 */
+         비워두면 드래그 앤 드롭 칸이 표시됩니다 */
 const PRODUCTS = {
   walk: [
     {
       name:"닥터뉴토 아이큐어 관절 영양제 콘드로이친 30정",
       desc:"수의사 자문으로 개발된 반려견 관절 전용 영양제입니다. 콘드로이친과 글루코사민을 담아, 오래 함께 걸을 수 있도록 관절과 연골 건강을 챙깁니다.",
-      url:"https://www.dspetmall.com/goods/goods_view.php?goodsNo=1000000347",
+      url:"https://smartstore.naver.com/onwardselect/products/13919903749",
       img:"assets/products/walk-1.jpg"
     },
     {
       name:"닥터뉴토 탄단지 프로틴 케어 펫밀크 오리지널 180ml",
       desc:"1A등급 원유에 동·식물성 단백질과 BCAA를 더한 펫밀크입니다. 활동량 많은 반려견의 근육 건강을 돕고, 강아지와 고양이 모두 먹을 수 있습니다.",
-      url:"https://www.dspetmall.com/goods/goods_view.php?goodsNo=1000000009",
+      url:"",   // 스토어 미등록 → 스토어 홈 연결
       img:"assets/products/walk-2.jpg"
     },
     {
       name:"바이오펫랩 조인트프로 2.0 관절 영양제 180g",
       desc:"슬개골과 관절 건강을 위한 반려견 관절 영양제입니다. 콘드로이친과 초록입홍합 등을 담아, 무릎과 근육까지 함께 챙길 수 있습니다.",
-      url:"https://www.coupang.com/vp/products/9479090683?itemId=28220890505&vendorItemId=95174835675",
+      url:"",   // 스토어 미등록 → 스토어 홈 연결
       img:"assets/products/walk-3.jpg"
     }
   ],
@@ -520,19 +521,19 @@ const PRODUCTS = {
     {
       name:"뽀시래기 고양이 엘라이신 플러스 70g",
       desc:"면역과 항산화를 위한 고양이 전용 분말 영양제입니다. 평소 먹는 사료나 습식 위에 가볍게 뿌려 주기만 하면 되어 매일 꾸준히 챙기기 좋습니다.",
-      url:"https://www.coupang.com/vp/products/9417145560?itemId=27984869067&vendorItemId=94942567781",
+      url:"https://smartstore.naver.com/onwardselect/products/13919894075",
       img:"assets/products/ward-1.jpg"
     },
     {
       name:"닥터뉴토 프레시케어 원조 구강 트릿 2종 세트 (북어/치킨)",
       desc:"구강 유산균을 담은 반려견 구강 케어 트릿입니다. 북어와 치킨 두 가지 맛을 미니 사이즈로 만들어, 작은 아이도 간식처럼 즐기며 입속 건강을 챙길 수 있습니다.",
-      url:"https://www.dspetmall.com/goods/goods_view.php?goodsNo=1000000034",
+      url:"",   // 스토어 미등록(개별 맛 단위로만 판매) → 스토어 홈 연결
       img:"assets/products/ward-2.jpg"
     },
     {
       name:"굿보이 소간 트위스틱 S 1P",
       desc:"소간을 저온건조해 꼬아 만든 반려견 스틱 간식입니다. 단단하게 오래 씹을 수 있어 씹는 욕구를 채워 주고, 혼자 있는 시간도 지루하지 않게 곁을 지킵니다.",
-      url:"https://shinsegaemall.ssg.com/item/itemView.ssg?itemId=1000532962569&siteNo=6004&salestrNo=6005",
+      url:"",   // 스토어 미등록 → 스토어 홈 연결
       img:"assets/products/ward-3.jpg"
     }
   ],
@@ -540,19 +541,19 @@ const PRODUCTS = {
     {
       name:"닥터뉴토 뉴트리케어 유동식 스틱 리커버리 450g (30개입)",
       desc:"기력이 떨어진 반려견을 위한 유동식 주식입니다. 스틱 하나로 간편하게 급여할 수 있어, 회복이 필요한 시기에 부담 없이 챙길 수 있습니다.",
-      url:"https://www.dspetmall.com/goods/goods_view.php?goodsNo=1000000043",
+      url:"https://smartstore.naver.com/onwardselect/products/13919893915",
       img:"assets/products/rest-1.jpg"
     },
     {
       name:"닥터뉴토 올라이즈 하루통살 촉촉 닭안심",
       desc:"1등급 원료 닭안심으로 만든 저칼로리 통살 간식입니다. 산책 후 보상이나 하루 간식으로 부담 없이 주기 좋고, 강아지와 고양이 모두 먹을 수 있습니다.",
-      url:"https://www.dspetmall.com/goods/goods_view.php?goodsNo=1000000145",
+      url:"https://smartstore.naver.com/onwardselect/products/13919893907",
       img:"assets/products/rest-2.jpg"
     },
     {
       name:"네이처포우 수제비누 5종",
       desc:"자연유래 원료로 만든 강아지 천연비누 선물 세트입니다. 클린바, 실키바, 수딩바, 리커버리바 등 피부 상태에 맞춰 골라 쓸 수 있어, 산책 후 목욕 시간을 순하게 마무리합니다.",
-      url:"#",
+      url:"",   // 스토어 미등록 → 스토어 홈 연결
       img:"assets/products/rest-3.png"
     }
   ]
